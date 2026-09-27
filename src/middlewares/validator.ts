@@ -37,23 +37,19 @@ export const validateTodo = (req: Request, res: Response, next: NextFunction): v
     next();
 };
 
-// Validasi untuk update todo — task dan is_completed boleh dikirim bersamaan
 export const validateUpdateTodo = (req: Request, res: Response, next: NextFunction): void => {
     const payload: UpdateTodoRequest = req.body;
 
-    // Minimal salah satu harus dikirim
     if (payload.task === undefined && payload.is_completed === undefined) {
         sendError(res, 'Isi minimal task atau is_completed!', 400);
         return;
     }
 
-    // Jika task dikirim, harus berupa string
     if (payload.task !== undefined && typeof payload.task !== 'string') {
         sendError(res, 'Task harus berupa string!', 400);
         return;
     }
 
-    // Jika is_completed dikirim, harus berupa boolean
     if (payload.is_completed !== undefined && typeof payload.is_completed !== 'boolean') {
         sendError(res, 'is_completed harus berupa true atau false!', 400);
         return;

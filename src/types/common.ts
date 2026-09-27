@@ -1,4 +1,3 @@
-// ===================== RESPONSE =====================
 export interface PaginationMeta {
     page: number;
     perPage: number;
@@ -11,7 +10,6 @@ export interface ResponseMeta {
     pagination?: PaginationMeta;
 }
 
-// Bentuk baku semua respons: { success, message, data, meta }
 export interface ApiResponse<T = null> {
     success: boolean;
     message: string;

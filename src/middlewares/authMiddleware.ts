@@ -14,7 +14,9 @@ export const verifyToken = (req: Request, res: Response, next: NextFunction): vo
 
     try {
         const decoded: JwtUserPayload = jwt.verify(
-          token, process.env.JWT_SECRET as string) as JwtUserPayload;
+            token,
+            process.env.JWT_SECRET as string
+        ) as JwtUserPayload;
         req.user = decoded;
         next();
     } catch {
